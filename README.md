@@ -1,8 +1,7 @@
 # Job Portal API
 
 A production-style REST backend for a job portal, built with **Java 21 and Spring Boot 3**. Employers post jobs, candidates search and apply, and employers move applications through a hiring pipeline. Access is controlled with **JWT authentication and role-based authorization**.
-
-> **Live demo:** _add your deployed URL here_ &nbsp;|&nbsp; **API docs:** `<your-url>/swagger-ui.html`
+`
 
 ## Features
 
@@ -146,12 +145,7 @@ Error responses always look like this:
 | `SEED_ENABLED` | `true` | Load demo users and jobs when the database is empty |
 | `DDL_AUTO` | `update` | Hibernate schema mode (`validate` once you adopt migrations) |
 
-## Deploy
 
-1. Push this repository to GitHub.
-2. On a host that runs Docker images from a Git repo (for example Render or Railway), create a **Web Service** from the repo and choose the **Docker** runtime. The `Dockerfile` is at the repo root.
-3. Set `JWT_SECRET` to a long random value. With no database variables the app uses in-memory H2 (data resets on restart, fine for a demo). For persistent data, create a PostgreSQL database and set `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`.
-4. Open `<your-url>/swagger-ui.html` and paste the live link at the top of this README.
 
 ## Design decisions
 
@@ -163,12 +157,4 @@ Error responses always look like this:
 - **Whitelisted sort fields and capped page size** stop clients from sorting on sensitive columns or requesting unbounded result sets.
 - **Caching** uses Spring's cache abstraction with an in-memory store; switching to Redis is a dependency and configuration change, not a code change.
 
-## Possible next steps
 
-- Redis cache and rate limiting on auth endpoints
-- Refresh tokens and logout / token revocation
-- Flyway migrations instead of `ddl-auto=update`
-- Resume upload (S3 / object storage) and email notifications on status changes
-- Testcontainers-based integration tests against real PostgreSQL
-
-See [`INTERVIEW_NOTES.md`](INTERVIEW_NOTES.md) for how to talk about this project in interviews.
